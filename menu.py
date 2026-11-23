@@ -1,0 +1,47 @@
+"""
+Handle player name input, game input, and menu choices.
+"""
+
+def get_name() -> str:
+    """
+    Ask the player for a non-blank name.
+
+    :postcondition: reject blank names and remove surrounding spaces
+    :return: a string representing player's name
+    """
+    pass
+
+
+def number_options(options: list | tuple) -> dict:
+    """
+    Create a menu for player to choose.
+
+    Number the available choices starting from 1.
+
+    :param options: a list or tuple of available choices
+    :precondition: option must be a list or tuple
+    :postcondition: generate a dict menu based on choices available
+    :postcondition: original param must not be modified
+    :return: a dictionary mapping number strings to choices
+    >>> number_options(("Sword", "Key"))
+    {'1': 'Sword', '2': 'Key'}
+    >>> number_options(())
+    {}
+    """
+    pass
+
+
+def get_choice(menu: dict) -> str:
+    """
+    Display a menu and return a valid choice.
+
+    :param menu: a dictionary mapping keys to menu descriptions
+    :precondition: menu must be a non-empty dict with string key
+    :postcondition: repeatedly prompt until a valid choice is entered
+    :postcondition: original dict must not be modified
+    :return: the selected menu key as a string
+    """
+    pass
+
+
+
