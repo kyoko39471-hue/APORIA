@@ -2,5 +2,5 @@
 
 - Game Name: Aporia
 - Name: Sijin Yan
-- Student Number: A01516315
+- Student Number: A01516314
 - GitHub Name: kyoko39471-hue
