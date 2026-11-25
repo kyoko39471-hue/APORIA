@@ -2,6 +2,8 @@
 Create, track, change player's character information.
 """
 
+START = (0, 0)
+
 
 # Written by me
 def get_level_stats(level: int) -> dict:
@@ -23,3 +25,24 @@ def get_level_stats(level: int) -> dict:
         3: {"Title": "Philosopher", "Max HP": 150, "Clarity": 10}
     }
     return levels[level]
+
+
+def make_character(name: str) -> dict:
+    """
+    Create a Level 1 character at the start of the board.
+
+    :param name: a string
+    :precondition: name is a non-blank string
+    :postcondition: the character starts at START with full HP and no items
+    :return: a dictionary representing the new character
+
+    >>> character1 = make_character("Maya")
+    >>> character1["Name"], character1["Location"], character1["Items"]
+    ('Maya', (0, 0), [])
+    >>> character1["Level"], character1["Title"], character1["HP"]
+    (1, 'Questioner', 50)
+    """
+    character = {"Name": name, "Location": START, "Items": [], "Level": 1}
+    character.update(get_level_stats(1))
+    character["HP"] = character["Max HP"]
+    return character
