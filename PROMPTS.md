@@ -12,6 +12,12 @@
    for index, fruit in enumerate(fruits):
         print(index, fruit)
    ```
+3. I know this is basic knowledge, but I'd like to remind myself that helper modules do not need main
+   functions! game.py imports and uses functions from other modules I and AI wrote.
+4. `.update()`method for dict. Modify a dict by adding new key-value pairs or overwriting existing
+   ones. eg. `user.update({"role": "Admin", "active": True})`
+5. The difficulty lies in the design of the architecture of the program,
+   not the execution of functions.
 
 ## 2026-11-22 Implement story.py
 
@@ -93,7 +99,7 @@ Print each entry as "key. description" with an f-string. Ignore surrounding
 spaces and letter case, so "s" and "S" both work. If the input is not a key,
 say "That is not one of the choices. Try again." and ask again.
 
-**AI returned:** Implemented get_choice() using a for loop to display menu options.
+**AI returned:** Implemented `get_choice()` using a for loop to display menu options.
 
 **Kept:** Kept the for loop to display menu options.
 
@@ -103,3 +109,14 @@ say "That is not one of the choices. Try again." and ask again.
 
 **Verified:** I did all the unit tests.
 
+## 2026-11-25 get_level_stats
+
+Written by me. I need to set up each level's data. 
+
+## 2026-11-25 make_character
+
+Written by me again. Initial setup.
+
+## 2026-11-25 is_alive
+
+The function is too simple (one line). I wrote it by myself

@@ -5,7 +5,7 @@ Create, track, change player's character information.
 START = (0, 0)
 
 
-# Written by me
+# Written by myself
 def get_level_stats(level: int) -> dict:
     """
     Return the title, max HP, Clarity for the given level.
@@ -27,6 +27,7 @@ def get_level_stats(level: int) -> dict:
     return levels[level]
 
 
+# Written by myself
 def make_character(name: str) -> dict:
     """
     Create a Level 1 character at the start of the board.
@@ -46,3 +47,21 @@ def make_character(name: str) -> dict:
     character.update(get_level_stats(1))
     character["HP"] = character["Max HP"]
     return character
+
+
+def is_alive(character: dict) -> bool:
+    """
+    Determine if the HP is above 0.
+
+    :param character: a dict
+    :precondition: character must be a dict created and maintained by APORIA
+    :precondition: character must have an integer "HP" value
+    :postcondition: determine if the HP is above 0
+    :return: True if the HP is above 0, False otherwise
+
+    >>> is_alive({"HP": 1})
+    True
+    >>> is_alive({"HP": 0})
+    False
+    """
+    return character["HP"] > 0
