@@ -1,7 +1,10 @@
 """
 Handle player name input, game input, and menu choices.
 """
+from story import NAME_PROMPT
 
+
+# AI-assisted (Claude): drafted the loop that rejects blank names.
 def get_name() -> str:
     """
     Ask the player for a non-blank name.
@@ -9,7 +12,12 @@ def get_name() -> str:
     :postcondition: reject blank names and remove surrounding spaces
     :return: a string representing player's name
     """
-    pass
+    name = ""
+    while name == "":
+        name = input(f"{NAME_PROMPT} ").strip()
+        if name == "":
+            print("Name cannot be blank. Please enter your name.")
+    return name
 
 
 def number_options(options: list | tuple) -> dict:
@@ -19,7 +27,7 @@ def number_options(options: list | tuple) -> dict:
     Number the available choices starting from 1.
 
     :param options: a list or tuple of available choices
-    :precondition: option must be a list or tuple
+    :precondition: options must be a list or tuple
     :postcondition: generate a dict menu based on choices available
     :postcondition: original param must not be modified
     :return: a dictionary mapping number strings to choices
