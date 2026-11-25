@@ -20,6 +20,7 @@ def get_name() -> str:
     return name
 
 
+# AI-assisted (Claude): drafted the dictionary comprehension.
 def number_options(options: list | tuple) -> dict:
     """
     Create a menu for player to choose.
@@ -36,7 +37,10 @@ def number_options(options: list | tuple) -> dict:
     >>> number_options(())
     {}
     """
-    pass
+    return {
+        str(number): option
+        for number, option in enumerate(options, start=1)
+    }
 
 
 def get_choice(menu: dict) -> str:
