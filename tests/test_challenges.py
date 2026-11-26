@@ -1,7 +1,7 @@
 """
 Test challenges.py
 """
-from challenges import play_round
+from challenges import execute_challenge, play_round
 
 
 # play_round(character: dict, challenge_round: dict, damage: int) -> None
@@ -52,3 +52,63 @@ def test_play_round_clarity_reduces_damage(monkeypatch):
     character = {"HP": 50, "Clarity": 5, "Items": []}
     play_round(character, make_test_round(), 10)
     assert character["HP"] == 45
+
+
+# execute_challenge(character: dict, challenge: dict) -> None
+# AI-assisted (Claude): wrote these tests from the docstring.
+def make_test_challenge(rounds):
+    """
+    Create a sample challenge with the given rounds for execute_challenge.
+    """
+    return {"Intro": "A monster appears.", "Damage": 10, "Rounds": rounds}
+
+
+def test_execute_challenge_prints_intro(monkeypatch, capsys):
+    monkeypatch.setattr("builtins.input", lambda prompt: "3")
+    character = {"HP": 50, "Clarity": 0, "Items": []}
+    execute_challenge(character, make_test_challenge([make_test_round()]))
+    assert "A monster appears." in capsys.readouterr().out
+
+
+def test_execute_challenge_first_arrow_ignores_clarity(monkeypatch):
+    monkeypatch.setattr("builtins.input", lambda prompt: "3")
+    character = {"HP": 50, "Clarity": 5, "Items": []}
+    execute_challenge(character, make_test_challenge([make_test_round()]))
+    assert character["HP"] == 40
+
+
+def test_execute_challenge_both_arrows(monkeypatch):
+    answers = ["1", "3"]
+    monkeypatch.setattr("builtins.input", lambda prompt: answers.pop(0))
+    character = {"HP": 50, "Clarity": 0, "Items": []}
+    execute_challenge(character, make_test_challenge([make_test_round()]))
+    assert character["HP"] == 30
+
+
+def test_execute_challenge_plays_every_round(monkeypatch, capsys):
+    answers = ["3", "3"]
+    monkeypatch.setattr("builtins.input", lambda prompt: answers.pop(0))
+    character = {"HP": 50, "Clarity": 0, "Items": []}
+    rounds = [make_test_round(), make_test_round()]
+    execute_challenge(character, make_test_challenge(rounds))
+    assert answers == []
+    assert capsys.readouterr().out.count("Well done.") == 2
+
+
+def test_execute_challenge_dies_on_first_arrow(monkeypatch):
+    answers = ["3"]
+    monkeypatch.setattr("builtins.input", lambda prompt: answers.pop(0))
+    character = {"HP": 10, "Clarity": 0, "Items": []}
+    execute_challenge(character, make_test_challenge([make_test_round()]))
+    assert character["HP"] == 0
+    assert answers == ["3"]
+
+
+def test_execute_challenge_skips_rounds_after_death(monkeypatch):
+    answers = ["1", "3", "3"]
+    monkeypatch.setattr("builtins.input", lambda prompt: answers.pop(0))
+    character = {"HP": 20, "Clarity": 0, "Items": []}
+    rounds = [make_test_round(), make_test_round()]
+    execute_challenge(character, make_test_challenge(rounds))
+    assert character["HP"] == 0
+    assert answers == ["3", "3"]
