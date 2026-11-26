@@ -1,5 +1,5 @@
 """
-Create, track, change player's character information.
+Create, track, change player's character profile.
 """
 
 START = (0, 0)
@@ -49,6 +49,7 @@ def make_character(name: str) -> dict:
     return character
 
 
+# Written by myself
 def is_alive(character: dict) -> bool:
     """
     Determine if the HP is above 0.
@@ -65,3 +66,30 @@ def is_alive(character: dict) -> bool:
     False
     """
     return character["HP"] > 0
+
+
+# Written by myself
+def take_damage(character: dict, damage: int) -> None:
+    """
+    Subtract the damage from HP without going below 0.
+
+    :param character: a dict
+    :param damage: a non-negative int
+    :precondition: character must be a dict with an integer "HP" value
+    :precondition: damage must be a non-negative integer
+    :postcondition: reduce the character's HP by damage, but not below 0
+    :return: None
+
+    >>> character1 = {"HP": 50}
+    >>> take_damage(character1, 10)
+    >>> character1["HP"]
+    40
+    >>> take_damage(character1, 40)
+    >>> character1["HP"]
+    0
+    >>> character1 = {"HP": 5}
+    >>> take_damage(character1, 10)
+    >>> character1["HP"]
+    0
+    """
+    character["HP"] = max(0, character["HP"] - damage)

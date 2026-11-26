@@ -117,6 +117,7 @@ Written by me. I need to set up each level's data.
 
 Written by me again. Initial setup.
 
-## 2026-11-25 is_alive
+## 2026-11-25 is_alive and take_damage
 
-The function is too simple (one line). I wrote it by myself
+The functions are very straightforward (one line for each). I wrote them by myself.
+
