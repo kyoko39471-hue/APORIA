@@ -4,6 +4,7 @@ Run challenges and Stray Doubts, and check for a win.
 
 from menu import get_choice, number_options
 from character import is_alive, take_damage
+from story import REWARD
 
 
 # AI-assisted (Claude): complete code based on docstrings provided
@@ -59,3 +60,37 @@ def execute_challenge(character: dict, challenge: dict) -> None:
     for challenge_round in challenge["Rounds"]:
         if is_alive(character):
             play_round(character, challenge_round, challenge["Damage"])
+
+
+# Written by myself, reviewed by AI (Claude)
+def collect_reward(character: dict, challenge: dict) -> None:
+    """
+    Add the item, restore HP, show reward text.
+
+    :param character: a dict representing character's profile
+    :param challenge: a dict representing a challenge
+    :precondition: character and challenge must be dict produced by APORIA
+    :postcondition: add item to character's items, restore HP to Max HP
+    :return: None
+
+    >>> maya = {"Items": [], "HP": 20, "Max HP": 50}
+    >>> collect_reward(maya, {"Reward": "Sword", "Inscription": "Sharp."})
+    <BLANKLINE>
+    You found: Sword
+    Sharp.
+    >>> maya["Items"]
+    ['Sword']
+    >>> maya["HP"]
+    50
+    >>> collect_reward(maya, {"Reward": "Key", "Inscription": "Opens."})
+    <BLANKLINE>
+    You found: Key
+    Opens.
+    >>> maya["Items"]
+    ['Sword', 'Key']
+    """
+    character["Items"].append(challenge["Reward"])
+    character["HP"] = character["Max HP"]
+    reward = REWARD.format(reward=challenge["Reward"],
+                           inscription=challenge["Inscription"])
+    print(f"\n{reward}")
