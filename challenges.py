@@ -32,3 +32,30 @@ def play_round(character: dict, challenge_round: dict, damage: int) -> None:
         else:
             print(f"The second arrow lands. Hint: {challenge_round['Hint']}")
             take_damage(character, damage - character["Clarity"])
+
+
+# AI-assisted (Claude): complete code based on docstrings provided
+def execute_challenge(character: dict, challenge: dict) -> None:
+    """
+    Show the intro, apply the first arrow, then play each round while alive.
+
+    :param character: a dict representing character's profile
+    :param challenge: a dict representing a challenge
+    :precondition: character and challenge must be dict produced by APORIA
+    :postcondition: show the intro, apply the effect, ask players to play
+    :return: None
+
+    >>> character1 = {"HP": 10, "Clarity": 0, "Items": []}
+    >>> challenge1 = {"Intro": "A monster appears.", "Damage": 10,
+    ...               "Rounds": [{"Question": "Unused"}]}
+    >>> execute_challenge(character1, challenge1)
+    <BLANKLINE>
+    A monster appears.
+    >>> character1["HP"]
+    0
+    """
+    print(f"\n{challenge['Intro']}")
+    take_damage(character, challenge["Damage"])
+    for challenge_round in challenge["Rounds"]:
+        if is_alive(character):
+            play_round(character, challenge_round, challenge["Damage"])
