@@ -121,3 +121,25 @@ Written by me again. Initial setup.
 
 The functions are very straightforward (one line for each). I wrote them by myself.
 
+## 2026-11-25 play_round
+
+**Goal:** Ask challenge question until the player answers correctly or HP becomes 0.
+
+**Prompt1:** Please generate unit tests for this function based on the docstrings:
+`play_round(character: dict, challenge_round: dict, damage: int) -> None`
+
+**Prompt2:** Please implement this function based on the docstrings and unit tests I provided:
+`play_round(character: dict, challenge_round: dict, damage: int) -> None`
+
+**AI returned:** the full code as well as error message:
+“The function is in character.py, but it does not seem to belong to the character profile.”
+
+**Kept:** The code
+
+**Changed:** 1) Add docstrings to unit tests. 2) change the function and its import to `challenges.py` 
+    3) Move unit tests to `test_challenges.py`
+
+**Rejected:** None
+
+**Verified:** Passed 5 unit tests.
+
