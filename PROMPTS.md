@@ -200,3 +200,28 @@ with `KeyError: 'Inscription'`, and AI gave a corrected doctest.
 **Rejected:** None.
 
 **Verified:** All 10 doctests in `challenges.py` pass.
+
+## 2026-11-30 character_has_leveled
+
+Written by me.
+
+## 2026-11-30 execute_glow_up_protocol
+
+**Goal:** Apply the next level when a level-up is due, and show the level-up
+message.
+
+**Prompt:** all right. write the function for me. and update it in prompt.md
+
+**AI returned:** My draft already raised the level and updated Title, Max HP,
+Clarity and HP from `get_level_stats`. AI added the `LEVEL_UP` message from
+`story.py`, completed the docstring, and wrote two doctests (Level 1 to 2,
+and no change at Level 3).
+
+**Kept:** All of it.
+
+**Changed:** None.
+
+**Rejected:** None.
+
+**Verified:** All 23 doctests in `character.py` and all 21 unit tests pass.
+A character with 1, 2, 3 and 6 items levels up only at 1 and 3 items.
