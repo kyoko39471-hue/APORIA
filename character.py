@@ -93,3 +93,30 @@ def take_damage(character: dict, damage: int) -> None:
     0
     """
     character["HP"] = max(0, character["HP"] - damage)
+
+
+def character_has_leveled(character: dict) -> bool:
+    """
+    Determine if the level-up is due.
+
+    :param character: a dict
+    :precondition: character must be produced by this program
+    :postcondition: determine if the level-up is due
+    :return: a boolean
+    >>> character_has_leveled({"Items": ["Sword"], "Level": 1})
+    True
+    >>> character_has_leveled({"Items": ["Sword"], "Level": 2})
+    False
+    """
+
+    if len(character["Items"]) == 0:
+        return False
+    elif 3 > len(character["Items"]) > 0:
+        if character["Level"] < 2:
+            return True
+        return False
+    else:
+        if character["Level"] < 3:
+            return True
+        return False
+
