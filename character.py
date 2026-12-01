@@ -1,6 +1,7 @@
 """
 Create, track, change player's character profile.
 """
+from story import LEVEL_UP
 
 START = (0, 0)
 
@@ -43,7 +44,12 @@ def make_character(name: str) -> dict:
     >>> character1["Level"], character1["Title"], character1["HP"]
     (1, 'Questioner', 50)
     """
-    character = {"Name": name, "Location": START, "Items": [], "Level": 1}
+    character = {
+        "Name": name,
+        "Location": START,
+        "Items": [],
+        "Level": 1
+    }
     character.update(get_level_stats(1))
     character["HP"] = character["Max HP"]
     return character
@@ -120,3 +126,42 @@ def character_has_leveled(character: dict) -> bool:
             return True
         return False
 
+
+# AI-assisted (Claude): completed my draft with the message and doctests.
+def execute_glow_up_protocol(character: dict) -> None:
+    """
+    Apply the next level to the character when a level-up is due.
+
+    :param character: a dict representing the character's profile
+    :precondition: character must be a dict produced by make_character
+    :postcondition: if a level-up is due, raise the level, update Title,
+                    Max HP and Clarity, and refill HP
+    :postcondition: if a level-up is due, show the level-up message
+    :return: None
+
+    >>> maya = {"Items": ["Sword"], "Level": 1, "Title": "Questioner",
+    ...         "Max HP": 50, "HP": 20, "Clarity": 0}
+    >>> execute_glow_up_protocol(maya)
+    <BLANKLINE>
+    You are now a Level 2 Inquirer!
+    Max HP rises to 100. Clarity rises to 5.
+    >>> maya["HP"]
+    100
+    >>> sage = {"Items": ["A", "B", "C", "D", "E", "F"], "Level": 3,
+    ...         "Title": "Philosopher", "Max HP": 150, "HP": 1, "Clarity": 10}
+    >>> execute_glow_up_protocol(sage)
+    >>> sage["Level"], sage["HP"]
+    (3, 1)
+    """
+    if character_has_leveled(character):
+        character["Level"] += 1
+        stats = get_level_stats(character["Level"])
+        character["Title"] = stats["Title"]
+        character["Max HP"] = stats["Max HP"]
+        character["Clarity"] = stats["Clarity"]
+        character["HP"] = character["Max HP"]
+        message = LEVEL_UP.format(level=character["Level"],
+                                  title=character["Title"],
+                                  max_hp=character["Max HP"],
+                                  clarity=character["Clarity"])
+        print(f"\n{message}")
