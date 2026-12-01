@@ -165,3 +165,28 @@ def execute_glow_up_protocol(character: dict) -> None:
                                   max_hp=character["Max HP"],
                                   clarity=character["Clarity"])
         print(f"\n{message}")
+
+
+# AI-assisted (Claude): wrote this function from my description.
+def show_status(character: dict) -> None:
+    """
+    Print the character's status on one line.
+
+    :param character: a dict representing the character's profile
+    :precondition: character must be a dict produced by make_character
+    :postcondition: print the name, level, title, HP, Clarity and number of
+                    items, without changing the character
+    :return: None
+
+    >>> maya = {"Name": "Maya", "Level": 2, "Title": "Inquirer", "HP": 80,
+    ...         "Max HP": 100, "Clarity": 5, "Items": ["Sword"]}
+    >>> show_status(maya)
+    Maya | Level 2 Inquirer | HP 80/100 | Clarity 5 | Items 1
+    >>> show_status(make_character("Sam"))
+    Sam | Level 1 Questioner | HP 50/50 | Clarity 0 | Items 0
+    """
+    print(f"{character['Name']} | Level {character['Level']} "
+          f"{character['Title']} | "
+          f"HP {character['HP']}/{character['Max HP']} | "
+          f"Clarity {character['Clarity']} | "
+          f"Items {len(character['Items'])}")
