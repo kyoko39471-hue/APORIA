@@ -18,6 +18,18 @@
    ones. eg. `user.update({"role": "Admin", "active": True})`
 5. The difficulty lies in the design of the architecture of the program,
    not the execution of functions.
+6. multiline string template: AI used it in story.py.
+   ```
+   REWARD = """You found: {reward}
+   {inscription}"""
+   ```
+   How to use it:
+   ```
+   reward = REWARD.format(reward=challenge["Reward"],
+                          inscription=challenge["Inscription"])
+   print(f"\n{reward}")
+   ```
+7. `<BLANKLINE>` stands for the empty line that \n prints before "You found"
 
 ## 2026-11-22 Implement story.py
 
@@ -134,7 +146,7 @@ The functions are very straightforward (one line for each). I wrote them by myse
 **AI returned:** the full code as well as error message:
 “The function is in character.py, but it does not seem to belong to the character profile.”
 
-**Kept:** The code
+**Kept:** The code.
 
 **Changed:** 1) Add docstrings to unit tests. 2) change the function and its import to `challenges.py` 
     3) Move unit tests to `test_challenges.py`
@@ -143,3 +155,48 @@ The functions are very straightforward (one line for each). I wrote them by myse
 
 **Verified:** Passed 5 unit tests.
 
+
+## 2026-11-25 execute_challenge
+
+**Goal:** Show the intro, apply the first arrow, then play each round while alive.
+
+**Prompt**:Based on the docstring for execute_challenge, write unit tests first
+and then complete the function.
+
+**AI returned:** Six unit tests in `tests/test_challenges.py`, written first
+(all six failed before the code existed), then the five-line body. AI also
+removed the `"First arrow"` key and the `Ouch.` lines from my doctest, because
+the rooms in `story.py` have no such key: the first-arrow line is already the
+last line of each Intro.
+
+**Kept:** The six tests, the body, and the corrected doctest.
+
+**Changed:** None.
+
+**Rejected:** None.
+
+**Verified:** All 21 unit tests and the doctests pass.
+
+
+## 2026-11-25 collect_reward
+
+I wrote them by myself first and then let AI review it for me.
+
+**Goal:** Add the reward item, restore HP to Max HP, and show the reward text.
+
+**Prompt**: I finished collect_reward. Then: I fixed the function, can you
+look it up
+
+**AI returned:** "Your collect_reward is correct."
+"One thing is missing: the player never sees the reward."
+AI suggested two lines that fill the `REWARD` template from `story.py` with
+the reward and inscription, and print it. After my fix, two doctests failed
+with `KeyError: 'Inscription'`, and AI gave a corrected doctest.
+
+**Kept:** The `REWARD` lines and the corrected doctest.
+
+**Changed:** None.
+
+**Rejected:** None.
+
+**Verified:** All 10 doctests in `challenges.py` pass.
