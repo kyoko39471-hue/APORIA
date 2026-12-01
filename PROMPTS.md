@@ -225,3 +225,25 @@ and no change at Level 3).
 
 **Verified:** All 23 doctests in `character.py` and all 21 unit tests pass.
 A character with 1, 2, 3 and 6 items levels up only at 1 and 3 items.
+
+## 2026-12-01 show_status
+
+**Goal:** Print a one-line status before each move.
+
+**Prompt:** Implement show_status(character: dict) -> None in character.py.
+Print a single status line displaying the character's Name, Title, Level,
+current HP/Max HP, Clarity, and number of collected Items.
+
+**AI returned:** One print with five f-string pieces, a docstring, and two
+doctests. The line looks like
+`Maya | Level 2 Inquirer | HP 80/100 | Clarity 5 | Items 1`. AI put Level
+before Title to match my design, and showed "Items 1" instead of "Items 1/6"
+so the number of rooms is not hard-coded.
+
+**Kept:** All of it.
+
+**Changed:** None.
+
+**Rejected:** None.
+
+**Verified:** 2 doctests in `character.py` pass.
