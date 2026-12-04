@@ -1,10 +1,13 @@
 """
 Run challenges and Stray Doubts, and check for a win.
 """
+import random
 
 from menu import get_choice, number_options
 from character import is_alive, take_damage
 from story import REWARD
+
+DOUBT_CHANCE = 0.25
 
 
 # AI-assisted (Claude): complete code based on docstrings provided
@@ -94,3 +97,50 @@ def collect_reward(character: dict, challenge: dict) -> None:
     reward = REWARD.format(reward=challenge["Reward"],
                            inscription=challenge["Inscription"])
     print(f"\n{reward}")
+
+
+# AI-assisted (Claude): wrote this function and its docstring.
+def meet_obstacle(character: dict, challenge: dict, doubts: dict) -> None:
+    """
+    Run what waits on the character's new square.
+
+    :param character: a dict representing the character's profile
+    :param challenge: the current challenge dict
+    :param doubts: a dict from make_doubts, keyed by level
+    :precondition: character, challenge and doubts must come from this program
+    :postcondition: in the challenge's room, run the challenge and, if the
+                    character survives, collect the reward
+    :postcondition: anywhere else, run a random doubt for the character's
+                    level DOUBT_CHANCE of the time, otherwise do nothing
+    :return: None
+    """
+    if character["Location"] == challenge["Location"]:
+        execute_challenge(character, challenge)
+        if is_alive(character):
+            collect_reward(character, challenge)
+    elif random.random() < DOUBT_CHANCE:
+        doubt = random.choice(doubts[character["Level"]])
+        execute_challenge(character, doubt)
+
+
+# AI-assisted (Claude): wrote the body from my docstring.
+def check_if_goal_attained(character: dict, challenges: list) -> bool:
+    """
+    Check whether the player has collected all challenge rewards.
+
+    :param character: a dictionary representing the player's character
+    :param challenges: a list of all game challenges
+    :precondition: character must contain an "Items" list
+    :precondition: challenges must be a list
+    :return: True if all rewards are collected, otherwise False
+
+    >>> check_if_goal_attained({"Items": []}, [{}, {}, {}, {}, {}, {}])
+    False
+    >>> check_if_goal_attained(
+    ... {"Items": ["Sword", "Key"]}, [{}, {}, {}, {}, {}, {}])
+    False
+    >>> check_if_goal_attained({"Items": ["A", "B", "C", "D", "E", "F"]},
+    ... [{}, {}, {}, {}, {}, {}])
+    True
+    """
+    return len(character["Items"]) == len(challenges)
