@@ -292,3 +292,7 @@ and one reward missing.
 **Rejected:** None.
 
 **Verified:** All 13 doctests in `challenges.py` and all 23 unit tests pass.
+
+## 2026-12-04 game
+
+Written by me.
