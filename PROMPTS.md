@@ -35,6 +35,9 @@
 
 **Goal:** Convert my independently finished APORIA story into Python constants and dictionaries.
 
+**I wrote:** The story in `APORIA_STORY.md`, the module docstring, and the first
+two constants.
+
 **Prompt:**
 
 ```text
@@ -64,6 +67,8 @@ Rejected: None.
 
 **Goal:** Ask the player for a non-blank name.
 
+**I wrote:** The signature and docstring of `get_name`.
+
 **Prompt**
 
 ```text
@@ -89,6 +94,8 @@ So I did a unit test.
 
 **Goal:** map every coordinate on the board to a room description.
 
+**I wrote:** The signature, docstring, and doctests.
+
 **Prompt:** Implement number_options in menu.py. Keep my signature, docstring and
 doctests. Keys are strings starting at "1". Use a dictionary comprehension.
 
@@ -105,6 +112,8 @@ doctests. Keys are strings starting at "1". Use a dictionary comprehension.
 ## 2026-11-25 get_choice
 
 **Goal:** map every coordinate on the board to a room description.
+
+**I wrote:** The signature and docstring.
 
 **Prompt:** Implement only get_choice in menu.py. Keep my signature and docstring.
 Print each entry as "key. description" with an f-string. Ignore surrounding
@@ -137,6 +146,8 @@ The functions are very straightforward (one line for each). I wrote them by myse
 
 **Goal:** Ask challenge question until the player answers correctly or HP becomes 0.
 
+**I wrote:** The signature and docstring.
+
 **Prompt1:** Please generate unit tests for this function based on the docstrings:
 `play_round(character: dict, challenge_round: dict, damage: int) -> None`
 
@@ -159,6 +170,8 @@ The functions are very straightforward (one line for each). I wrote them by myse
 ## 2026-11-25 execute_challenge
 
 **Goal:** Show the intro, apply the first arrow, then play each round while alive.
+
+**I wrote:** The signature, docstring, and doctest. AI corrected the doctest.
 
 **Prompt**:Based on the docstring for execute_challenge, write unit tests first
 and then complete the function.
@@ -183,6 +196,8 @@ last line of each Intro.
 I wrote them by myself first and then let AI review it for me.
 
 **Goal:** Add the reward item, restore HP to Max HP, and show the reward text.
+
+**I wrote:** The function, its docstring, and its first doctests.
 
 **Prompt**: I finished collect_reward. Then: I fixed the function, can you
 look it up
@@ -210,6 +225,9 @@ Written by me.
 **Goal:** Apply the next level when a level-up is due, and show the level-up
 message.
 
+**I wrote:** The first draft: the signature, the summary line, and the lines that
+raise the level and update the stats.
+
 **Prompt:** all right. write the function for me. and update it in prompt.md
 
 **AI returned:** My draft already raised the level and updated Title, Max HP,
@@ -230,6 +248,9 @@ A character with 1, 2, 3 and 6 items levels up only at 1 and 3 items.
 
 **Goal:** Print a one-line status before each move.
 
+**I wrote:** The signature and the description in my prompt. AI wrote the
+docstring and doctests.
+
 **Prompt:** Implement show_status(character: dict) -> None in character.py.
 Print a single status line displaying the character's Name, Title, Level,
 current HP/Max HP, Clarity, and number of collected Items.
@@ -247,3 +268,27 @@ so the number of rooms is not hard-coded.
 **Rejected:** None.
 
 **Verified:** 2 doctests in `character.py` pass.
+
+## 2026-12-04 check_if_goal_attained
+
+**Goal:** Decide whether the player has collected every reward.
+
+**I wrote:** The signature, docstring, and three doctests.
+
+**Prompt:** based on my docstring and doctests in challenge.py, implement
+check_if_goal_attained(character: dict, challenges: list) -> bool. Return True
+when the player has collected all rewards (one item per challenge), otherwise
+return False. Use len(character["Items"]) and len(challenges) to check
+progress.
+
+**AI returned:** A one-line body that compares the two lengths, and two unit
+tests that use the real challenges from `story.py`: every reward collected,
+and one reward missing.
+
+**Kept:** All of it.
+
+**Changed:** None.
+
+**Rejected:** None.
+
+**Verified:** All 13 doctests in `challenges.py` and all 23 unit tests pass.
