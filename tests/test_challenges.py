@@ -1,7 +1,9 @@
 """
 Test challenges.py
 """
-from challenges import execute_challenge, play_round
+from story import make_challenges
+from challenges import (check_if_goal_attained, execute_challenge,
+                        meet_obstacle, play_round)
 
 
 # play_round(character: dict, challenge_round: dict, damage: int) -> None
@@ -112,3 +114,18 @@ def test_execute_challenge_skips_rounds_after_death(monkeypatch):
     execute_challenge(character, make_test_challenge(rounds))
     assert character["HP"] == 0
     assert answers == ["3", "3"]
+
+
+# check_if_goal_attained(character: dict, challenges: list) -> bool
+# AI-assisted (Claude): wrote these tests.
+def test_check_if_goal_attained_with_every_reward():
+    challenges = make_challenges()
+    rewards = [challenge["Reward"] for challenge in challenges]
+    assert check_if_goal_attained({"Items": rewards}, challenges)
+
+
+def test_check_if_goal_attained_one_reward_missing():
+    challenges = make_challenges()
+    rewards = [challenge["Reward"] for challenge in challenges[:-1]]
+    assert not check_if_goal_attained({"Items": rewards}, challenges)
+
