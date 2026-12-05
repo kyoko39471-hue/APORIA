@@ -129,3 +129,63 @@ def test_check_if_goal_attained_one_reward_missing():
     rewards = [challenge["Reward"] for challenge in challenges[:-1]]
     assert not check_if_goal_attained({"Items": rewards}, challenges)
 
+
+# meet_obstacle(character: dict, challenge: dict, doubts: dict) -> None
+# AI-assisted (Claude): wrote these tests.
+def make_test_character(location, hp=50):
+    """
+    Create a Level 1 character at the given location for meet_obstacle.
+    """
+    return {"Location": location, "HP": hp, "Max HP": 50, "Clarity": 0,
+            "Items": [], "Level": 1}
+
+
+def make_test_room():
+    """
+    Create a one-round challenge at (0, 2) with a reward.
+    """
+    room = make_test_challenge([make_test_round()])
+    room.update({"Location": (0, 2), "Reward": "Sword",
+                 "Inscription": "Sharp."})
+    return room
+
+
+def make_test_doubts():
+    """
+    Create one Level 1 doubt for meet_obstacle.
+    """
+    doubt = {"Intro": "A doubt.", "Damage": 5, "Rounds": [make_test_round()]}
+    return {1: [doubt]}
+
+
+def test_meet_obstacle_in_the_room_collects_the_reward(monkeypatch):
+    monkeypatch.setattr("builtins.input", lambda prompt: "3")
+    character = make_test_character((0, 2))
+    meet_obstacle(character, make_test_room(), make_test_doubts())
+    assert character["Items"] == ["Sword"]
+    assert character["HP"] == 50
+
+
+def test_meet_obstacle_no_reward_after_death(monkeypatch):
+    monkeypatch.setattr("builtins.input", lambda prompt: "1")
+    character = make_test_character((0, 2), hp=20)
+    meet_obstacle(character, make_test_room(), make_test_doubts())
+    assert character["HP"] == 0
+    assert character["Items"] == []
+
+
+def test_meet_obstacle_doubt_on_a_low_roll(monkeypatch, capsys):
+    monkeypatch.setattr("random.random", lambda: 0.1)
+    monkeypatch.setattr("builtins.input", lambda prompt: "3")
+    character = make_test_character((0, 1))
+    meet_obstacle(character, make_test_room(), make_test_doubts())
+    assert "A doubt." in capsys.readouterr().out
+    assert character["HP"] == 45
+
+
+def test_meet_obstacle_nothing_on_a_high_roll(monkeypatch, capsys):
+    monkeypatch.setattr("random.random", lambda: 0.99)
+    character = make_test_character((0, 1))
+    meet_obstacle(character, make_test_room(), make_test_doubts())
+    assert capsys.readouterr().out == ""
+    assert character["HP"] == 50
