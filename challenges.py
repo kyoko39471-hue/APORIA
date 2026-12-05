@@ -10,7 +10,7 @@ from story import REWARD
 DOUBT_CHANCE = 0.25
 
 
-# AI-assisted (Claude): complete code based on docstrings provided
+# I provide docstring and AI(Claude) completed the code
 def play_round(character: dict, challenge_round: dict, damage: int) -> None:
     """
     Ask challenge question until the player answers correctly or HP becomes 0.
@@ -38,7 +38,7 @@ def play_round(character: dict, challenge_round: dict, damage: int) -> None:
             take_damage(character, damage - character["Clarity"])
 
 
-# AI-assisted (Claude): complete code based on docstrings provided
+# I provide docstring and AI(Claude) completed the code
 def execute_challenge(character: dict, challenge: dict) -> None:
     """
     Show the intro, apply the first arrow, then play each round while alive.
@@ -123,7 +123,7 @@ def meet_obstacle(character: dict, challenge: dict, doubts: dict) -> None:
         execute_challenge(character, doubt)
 
 
-# AI-assisted (Claude): wrote the body from my docstring.
+# I provide docstring and AI(Claude) completed the code
 def check_if_goal_attained(character: dict, challenges: list) -> bool:
     """
     Check whether the player has collected all challenge rewards.
