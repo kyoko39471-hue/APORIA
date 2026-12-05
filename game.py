@@ -21,8 +21,11 @@ def game() -> None:
     """
     Run the game from the opening to a win, a loss, or quitting.
 
-    :postcondition: play until the character collects every reward, loses
-                    all HP, or the player types Q, then show the ending
+    :precondition: all required constants and helper functions are available
+    :postcondition: continue gameplay until all rewards are collected, the
+                    character's HP reaches 0, or the player chooses Q
+    :postcondition: display the appropriate ending message
+    :return: None
     """
     challenges = make_challenges()
     doubts = make_doubts()
