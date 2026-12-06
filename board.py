@@ -80,3 +80,22 @@ def validate_move(board: dict, character: dict, direction: str) -> bool:
     False
     """
     return get_destination(character["Location"], direction) in board
+
+
+# AI-assisted (Claude): wrote this function, its docstring and doctests.
+def move_character(character: dict, direction: str) -> None:
+    """
+    Move the character one step.
+
+    :param character: a dict with a "Location" tuple
+    :param direction: "N", "E", "S", or "W"
+    :precondition: validate_move has already approved this move
+    :postcondition: change the character's location to the destination
+    :return: None
+
+    >>> maya = {"Location": (2, 2)}
+    >>> move_character(maya, "S")
+    >>> maya["Location"]
+    (3, 2)
+    """
+    character["Location"] = get_destination(character["Location"], direction)
