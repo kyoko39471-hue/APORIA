@@ -168,3 +168,27 @@ def get_map_symbol(square: tuple, location: tuple, target: tuple) -> str:
         return "*"
     return "."
 
+
+# AI-assisted (Claude): wrote this function, its docstring and doctests.
+def show_map(rows: int, columns: int, location: tuple, target: tuple) -> None:
+    """
+    Print a map of the labyrinth with the character and the next room.
+
+    :param rows: a positive integer for the number of rows
+    :param columns: a positive integer for the number of columns
+    :param location: the character's (row, column) tuple
+    :param target: the next room's (row, column) tuple
+    :precondition: location and target are on the board
+    :postcondition: print one line of symbols per row, then the legend
+    :return: None
+
+    >>> show_map(2, 3, (1, 0), (0, 2))
+    . . *
+    @ . .
+    @ you   * next room
+    """
+    for row in range(rows):
+        symbols = [get_map_symbol((row, column), location, target)
+                   for column in range(columns)]
+        print(" ".join(symbols))
+    print("@ you   * next room")
