@@ -296,3 +296,193 @@ and one reward missing.
 ## 2026-12-04 game
 
 Written by me.
+
+## 2026-12-05 make_board
+
+**Goal:** Give every board coordinate a description, with the courtyard and
+challenge doors in their assigned squares.
+
+**I wrote:** The signature and the requirements for the start square and doors.
+
+**Prompt:** Implement only `make_board` in `board.py`. Keep the signature and
+docstring. Fill every coordinate with a random corridor, put the courtyard at
+`START`, and format each challenge's door using its room name. Do not change
+the challenges or other files.
+
+**AI returned:** A dictionary comprehension for the corridors, followed by
+assignments for the courtyard and each challenge door.
+
+**Kept:** The comprehension and the order of the special-square assignments.
+
+**Changed:** None.
+
+**Rejected:** None.
+
+**Verified:** The doctests cover the board size, a formatted door, and a random
+corridor description.
+
+## 2026-12-05 get_destination
+
+**Goal:** Find the coordinate one square away in a chosen direction.
+
+**I wrote:** The signature and the row-and-column direction requirements.
+
+**Prompt:** Implement only `get_destination` in `board.py`. Keep its signature
+and docstring. Treat row zero as the top of the board. Return a new coordinate
+after applying the change for `N`, `E`, `S`, or `W`; the result may be outside
+the board. Do not change other functions.
+
+**AI returned:** A direction-to-coordinate-change dictionary and a tuple holding
+the updated row and column.
+
+**Kept:** The direction mapping and tuple calculation.
+
+**Changed:** None.
+
+**Rejected:** None.
+
+**Verified:** The doctests cover north, east, and a move west beyond the edge.
+
+## 2026-12-05 validate_move
+
+**Goal:** Check whether the next square is part of the board.
+
+**I wrote:** The signature and the requirement to leave both inputs unchanged.
+
+**Prompt:** Implement only `validate_move` in `board.py`. Keep its signature
+and docstring. Use `get_destination` to calculate the next coordinate and
+check whether that coordinate is a key in `board`. Return a Boolean and do not
+move the character or modify the board.
+
+**AI returned:** A membership check using the destination from
+`get_destination`.
+
+**Kept:** The direct check against the board's coordinate keys.
+
+**Changed:** None.
+
+**Rejected:** None.
+
+**Verified:** The doctests show a move into an existing square and one beyond
+the board edge.
+
+## 2026-12-05 move_character
+
+**Goal:** Update the character's location by one square.
+
+**I wrote:** The signature and the precondition that the move is already valid.
+
+**Prompt:** Implement only `move_character` in `board.py`. Keep its signature
+and docstring. Use `get_destination` and update the character's `Location` in
+place. Assume the caller has already checked the move. Do not return a value
+or change other character data.
+
+**AI returned:** An assignment that replaces `Location` with the calculated
+destination.
+
+**Kept:** The one-line update.
+
+**Changed:** None.
+
+**Rejected:** None.
+
+**Verified:** The doctest checks that a southward move changes the row and
+leaves the column in place.
+
+## 2026-12-05 describe_current_location
+
+**Goal:** Show the description of the square the character is standing on.
+
+**I wrote:** The signature and the requirement for a blank line before the
+description.
+
+**Prompt:** Implement only `describe_current_location` in `board.py`. Keep its
+signature and docstring. Look up the square using the character's `Location`
+and print its description with one blank line before it. Do not change the
+board or character.
+
+**AI returned:** A print statement that adds a newline before the description.
+
+**Kept:** The formatted print statement.
+
+**Changed:** None.
+
+**Rejected:** None.
+
+**Verified:** The doctest shows the blank line and the square description.
+
+## 2026-12-05 show_guiding_light
+
+**Goal:** Tell the player the next destination and which way the light points.
+
+**I wrote:** The signature and the required order of the two printed lines.
+
+**Prompt:** Implement only `show_guiding_light` in `board.py`. Keep its
+signature and docstring. Find the direction from the character's location to
+the challenge location with `get_light_direction`. Print the formatted next
+destination, followed by a sentence naming the direction. Do not change either
+input dictionary.
+
+**AI returned:** A call to the direction helper and two print statements.
+
+**Kept:** The helper call and the output order.
+
+**Changed:** None.
+
+**Rejected:** None.
+
+**Verified:** The doctest checks the destination name and an eastward light.
+
+## 2026-12-05 get_map_symbol
+
+**Goal:** Choose what to draw at a single coordinate on the map.
+
+**I wrote:** The signature and the three symbols for the character, target,
+and empty squares.
+
+**Prompt:** Implement only `get_map_symbol` in `board.py`. Keep its signature
+and docstring. Return `@` when the square is the character's location, `*`
+when it is the target, and `.` otherwise. Check the character first so its
+symbol takes priority if both coordinates match.
+
+**AI returned:** Two ordered coordinate checks followed by the default symbol.
+
+**Kept:** The ordered checks and the default return.
+
+**Changed:** None.
+
+**Rejected:** None.
+
+**Verified:** The doctests cover the character, target, and an empty square.
+
+## 2026-12-05 show_map
+
+**Goal:** Print the board as symbols and include a legend.
+
+**I wrote:** The signature and the desired map symbols and legend.
+
+**Prompt:** Implement only `show_map` in `board.py`. Keep its signature and
+docstring. For each row and column, use `get_map_symbol` to build a row of
+symbols separated by spaces. Print each row, then print the legend
+`@ you   * next room`. Do not alter the character or target coordinates.
+
+**AI returned:** A nested row-and-column iteration that prints each symbol row
+and then the legend.
+
+**Kept:** The helper-based rendering and the final legend.
+
+**Changed:** None.
+
+**Rejected:** None.
+
+**Verified:** The doctest shows a two-row map with the character, target, and
+legend.
+
+## 2026-12-05 get_light_direction
+
+**Goal:** Point the guiding light toward the target, checking vertical movement
+before horizontal movement.
+
+Written by me. I unpacked both coordinates, compared their rows first, then
+compared columns when they share a row. The doctests cover all four directions.
+
