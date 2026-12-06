@@ -99,3 +99,23 @@ def move_character(character: dict, direction: str) -> None:
     (3, 2)
     """
     character["Location"] = get_destination(character["Location"], direction)
+
+
+# AI-assisted (Claude): wrote this function, its docstring and doctests.
+def describe_current_location(board: dict, character: dict) -> None:
+    """
+    Print the description of the character's square.
+
+    :param board: a dict from make_board
+    :param character: a dict with a "Location" tuple on the board
+    :precondition: board and character must come from this program
+    :postcondition: print a blank line and the square's description,
+                    without changing anything
+    :return: None
+
+    >>> board1 = {(0, 0): "Start", (0, 1): "Corridor"}
+    >>> describe_current_location(board1, {"Location": (0, 1)})
+    <BLANKLINE>
+    Corridor
+    """
+    print(f"\n{board[character['Location']]}")
