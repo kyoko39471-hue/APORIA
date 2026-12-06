@@ -120,27 +120,28 @@ def describe_current_location(board: dict, character: dict) -> None:
     """
     print(f"\n{board[character['Location']]}")
 
-    # AI-assisted (Claude): wrote this function, its docstring and doctests.
-    def show_guiding_light(character: dict, challenge: dict) -> None:
-        """
-        Print the next destination and the direction of the guiding light.
 
-        :param character: a dict with a "Location" tuple
-        :param challenge: the current challenge dict
-        :precondition: the character is not standing in the challenge's room
-        :postcondition: print the room's name and the light's direction,
-                        without changing anything
-        :return: None
+# AI-assisted (Claude): wrote this function, its docstring and doctests.
+def show_guiding_light(character: dict, challenge: dict) -> None:
+    """
+    Print the next destination and the direction of the guiding light.
 
-        >>> tower = {"Room": "The Tower", "Location": (0, 2)}
-        >>> show_guiding_light({"Location": (0, 0)}, tower)
-        Next destination: The Tower.
-        The guiding light points east.
-        """
-        direction = get_light_direction(character["Location"],
-                                        challenge["Location"])
-        print(NEXT_DESTINATION.format(room=challenge["Room"]))
-        print(f"The guiding light points {direction}.")
+    :param character: a dict with a "Location" tuple
+    :param challenge: the current challenge dict
+    :precondition: the character is not standing in the challenge's room
+    :postcondition: print the room's name and the light's direction,
+                    without changing anything
+    :return: None
+
+    >>> tower = {"Room": "The Tower", "Location": (0, 2)}
+    >>> show_guiding_light({"Location": (0, 0)}, tower)
+    Next destination: The Tower.
+    The guiding light points east.
+    """
+    direction = get_light_direction(character["Location"],
+                                    challenge["Location"])
+    print(NEXT_DESTINATION.format(room=challenge["Room"]))
+    print(f"The guiding light points {direction}.")
 
 
 # AI-assisted (Claude): wrote this function, its docstring and doctests.
