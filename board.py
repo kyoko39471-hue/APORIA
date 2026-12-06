@@ -60,3 +60,23 @@ def get_destination(location: tuple, direction: str) -> tuple:
     row_change, column_change = changes[direction]
     return location[0] + row_change, location[1] + column_change
 
+
+# AI-assisted (Claude): wrote this function, its docstring and doctests.
+def validate_move(board: dict, character: dict, direction: str) -> bool:
+    """
+    Decide whether a move stays on the board.
+
+    :param board: a dict from make_board
+    :param character: a dict with a "Location" tuple on the board
+    :param direction: "N", "E", "S", or "W"
+    :precondition: board and character must come from this program
+    :postcondition: check the destination without changing anything
+    :return: True if the destination is on the board, otherwise False
+
+    >>> board1 = {(0, 0): "Start", (0, 1): "Corridor"}
+    >>> validate_move(board1, {"Location": (0, 0)}, "E")
+    True
+    >>> validate_move(board1, {"Location": (0, 0)}, "N")
+    False
+    """
+    return get_destination(character["Location"], direction) in board
