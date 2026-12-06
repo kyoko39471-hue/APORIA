@@ -142,3 +142,29 @@ def describe_current_location(board: dict, character: dict) -> None:
         print(NEXT_DESTINATION.format(room=challenge["Room"]))
         print(f"The guiding light points {direction}.")
 
+
+# AI-assisted (Claude): wrote this function, its docstring and doctests.
+def get_map_symbol(square: tuple, location: tuple, target: tuple) -> str:
+    """
+    Choose the map symbol for one square.
+
+    :param square: the (row, column) tuple of the square to draw
+    :param location: the character's (row, column) tuple
+    :param target: the next room's (row, column) tuple
+    :precondition: all three are (row, column) tuples of integers
+    :postcondition: compare the square with the character and the target
+    :return: "@" for the character, "*" for the next room, otherwise "."
+
+    >>> get_map_symbol((0, 0), (0, 0), (0, 2))
+    '@'
+    >>> get_map_symbol((0, 2), (0, 0), (0, 2))
+    '*'
+    >>> get_map_symbol((3, 3), (0, 0), (0, 2))
+    '.'
+    """
+    if square == location:
+        return "@"
+    if square == target:
+        return "*"
+    return "."
+
