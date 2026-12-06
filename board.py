@@ -37,3 +37,26 @@ def make_board(rows: int, columns: int, challenges: list) -> dict:
         board[challenge["Location"]] = DOOR.format(room=challenge["Room"])
     return board
 
+
+# AI-assisted (Claude): wrote this function, its docstring and doctests.
+def get_destination(location: tuple, direction: str) -> tuple:
+    """
+    Find the square one step away in the given direction.
+
+    :param location: a (row, column) tuple of integers
+    :param direction: "N", "E", "S", or "W"
+    :precondition: row 0 is the top row, so north makes the row smaller
+    :postcondition: add the direction's change to the row or the column
+    :return: the (row, column) tuple one step away, which may be off the board
+
+    >>> get_destination((2, 2), "N")
+    (1, 2)
+    >>> get_destination((2, 2), "E")
+    (2, 3)
+    >>> get_destination((0, 0), "W")
+    (0, -1)
+    """
+    changes = {"N": (-1, 0), "E": (0, 1), "S": (1, 0), "W": (0, -1)}
+    row_change, column_change = changes[direction]
+    return location[0] + row_change, location[1] + column_change
+
