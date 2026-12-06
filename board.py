@@ -192,3 +192,35 @@ def show_map(rows: int, columns: int, location: tuple, target: tuple) -> None:
                    for column in range(columns)]
         print(" ".join(symbols))
     print("@ you   * next room")
+
+
+# Written by me
+def get_light_direction(location: tuple, target: tuple) -> str:
+    """
+    Find the way the guiding light points, north or south first.
+
+    :param location: the character's (row, column) tuple
+    :param target: the next room's (row, column) tuple
+    :precondition: location and target are different squares on the board
+    :postcondition: compare the rows first, then the columns, without
+                    changing either tuple
+    :return: "north", "south", "east", or "west"
+
+    >>> get_light_direction((0, 0), (0, 2))
+    'east'
+    >>> get_light_direction((2, 2), (0, 2))
+    'north'
+    >>> get_light_direction((1, 4), (2, 2))
+    'south'
+    >>> get_light_direction((3, 3), (3, 0))
+    'west'
+    """
+    row, column = location
+    target_row, target_column = target
+    if row > target_row:
+        return "north"
+    if row < target_row:
+        return "south"
+    if column < target_column:
+        return "east"
+    return "west"
