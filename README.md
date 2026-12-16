@@ -1,8 +1,7 @@
-# COMP-1510-APORIA
+# APORIA
 
 - Game Name: Aporia
 - Name: Sijin Yan
-- Student Number: A01516314
 - GitHub Name: kyoko39471-hue
 - AI tool used: Claude CLI
 - Screencast: [link](https://youtu.be/w7d3JkPaT7o)
