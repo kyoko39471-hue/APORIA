@@ -1,5 +1,7 @@
 # APORIA
 
+**[▶ Play in your browser](https://aporia-game.pages.dev)**
+
 - Game Name: Aporia
 - Name: Sijin Yan
 - GitHub Name: kyoko39471-hue
