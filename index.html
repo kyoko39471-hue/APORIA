@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>APORIA</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://pyscript.net/releases/2026.7.3/core.css">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="https://pyscript.net/releases/2026.7.3/core.js"></script>
+</head>
+<body>
+  <main>
+    <h1>APORIA</h1>
+    <p class="pitch">Break the curse of six thought monsters and restore joy and resilience to Ji-Woo's world.</p>
+    <div class="screen">
+      <div id="terminal"></div>
+      <div id="loading">
+        <div class="bar"><div id="bar-fill"></div></div>
+        <p role="status">Loading APORIA… first visit takes a few seconds</p>
+      </div>
+    </div>
+    <script>
+      const fill = document.getElementById("bar-fill");
+      const start = performance.now();
+      const EXPECTED_MS = 6000;
+      (function tick() {
+        if (!document.getElementById("loading")) return;
+        const t = (performance.now() - start) / EXPECTED_MS;
+        fill.style.width = 95 * (1 - Math.exp(-2 * t)) + "%";
+        requestAnimationFrame(tick);
+      })();
+    </script>
+    <script type="py" terminal worker target="terminal" config="./pyscript.toml">
+from pyscript import document
+from game import main
+document.getElementById("loading").remove()
+__terminal__.focus()
+main()
+    </script>
+  </main>
+  <footer>
+    <a href="https://github.com/kyoko39471-hue/APORIA">GitHub</a>
+    <span aria-hidden="true">·</span>
+    <a href="https://www.linkedin.com/in/sijinyan/">LinkedIn</a>
+  </footer>
+</body>
+</html>

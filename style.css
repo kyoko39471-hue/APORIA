@@ -1,0 +1,116 @@
+:root {
+  --screen: #191a19;
+  --text: #f5f2e7;
+  --muted: #8f8c83;
+  --light: #e8c26a;
+  --edge: rgba(245, 242, 231, 0.12);
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  background: var(--screen);
+  color: var(--text);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3.5rem 1rem 2rem;
+  box-sizing: border-box;
+  font-family: var(--mono);
+}
+
+main {
+  width: 100%;
+  max-width: 52rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 600;
+  letter-spacing: 0.5em;
+  text-indent: 0.5em;
+  text-align: center;
+}
+
+.pitch {
+  max-width: 36rem;
+  margin: 1rem auto 2.5rem;
+  color: var(--muted);
+  line-height: 1.6;
+  text-align: center;
+}
+
+.screen {
+  position: relative;
+  height: 30rem;
+  padding: 0.75rem;
+  background: var(--screen);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+}
+
+#terminal {
+  height: 100%;
+}
+
+#loading {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: var(--screen);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.bar {
+  width: min(20rem, 70%);
+  height: 4px;
+  background: var(--edge);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+#bar-fill {
+  width: 0;
+  height: 100%;
+  background: var(--light);
+  box-shadow: 0 0 8px var(--light);
+}
+
+footer {
+  margin-top: 2rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+footer a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+footer a:hover,
+footer a:focus-visible {
+  color: var(--light);
+}
+
+@media (max-width: 600px) {
+  body {
+    padding-top: 2rem;
+  }
+
+  .screen {
+    height: 70vh;
+  }
+}
