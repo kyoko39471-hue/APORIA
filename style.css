@@ -107,10 +107,32 @@ footer a:focus-visible {
 
 @media (max-width: 600px) {
   body {
-    padding-top: 2rem;
+    padding: 1.5rem 0.75rem 1.25rem;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+    letter-spacing: 0.35em;
+    text-indent: 0.35em;
+  }
+
+  .pitch {
+    margin: 0.75rem auto 1.25rem;
+    font-size: 0.85rem;
   }
 
   .screen {
-    height: 70vh;
+    height: 72vh;
+    height: 72svh;
+    padding: 0.5rem;
+    border-radius: 8px;
+  }
+
+  #loading {
+    border-radius: 8px;
+  }
+
+  footer {
+    margin-top: 1.25rem;
   }
 }

@@ -23,7 +23,7 @@
     <script>
       const fill = document.getElementById("bar-fill");
       const start = performance.now();
-      const EXPECTED_MS = 6000;
+      const EXPECTED_MS = 4000;
       (function tick() {
         if (!document.getElementById("loading")) return;
         const t = (performance.now() - start) / EXPECTED_MS;
@@ -32,11 +32,42 @@
       })();
     </script>
     <script type="py" terminal worker target="terminal" config="./pyscript.toml">
+import builtins
+import textwrap
+
 from pyscript import document
 from game import main
+
+_print = builtins.print
+
+
+def wrapped_print(*args, sep=" ", end="\n", **kwargs):
+    # Wrap long lines at word boundaries so narrow terminals never split words.
+    width = __terminal__.cols - 1
+    lines = sep.join(map(str, args)).split("\n")
+    _print("\n".join(textwrap.fill(line, width, break_on_hyphens=False)
+                     if len(line) > width else line
+                     for line in lines), end=end, **kwargs)
+
+
+builtins.print = wrapped_print
 document.getElementById("loading").remove()
 __terminal__.focus()
 main()
+    </script>
+    <script>
+      // Phones: smaller terminal font, then grow columns and rows to fill the box.
+      if (matchMedia("(max-width: 600px)").matches) {
+        const PHONE_FONT = 11;
+        const py = document.querySelector('script[type="py"]');
+        (function shrink() {
+          const term = py.terminal;
+          if (!term) return requestAnimationFrame(shrink);
+          const ratio = term.options.fontSize / PHONE_FONT;
+          term.options.fontSize = PHONE_FONT;
+          term.resize(Math.floor(term.cols * ratio) - 1, Math.floor(term.rows * ratio) - 1);
+        })();
+      }
     </script>
   </main>
   <footer>
